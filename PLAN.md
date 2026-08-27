@@ -141,6 +141,34 @@ News/webpages/MCP responses are untrusted: structural separation of instructions
 - No new agents after Wed 2.
 - Thu 3 = stabilization + presentation only.
 
+## D12 — Directions considered and REJECTED (2026-08-27, after trading-desk feedback)
+
+| Direction | Why rejected |
+|---|---|
+| Forex, futures | Not offered by Alpaca (US stocks/ETFs/options/crypto only) |
+| Cross-exchange arbitrage | One venue, one account, delayed indicative options feed. Worse: paper simulator fills at possibly-stale quotes, so "arbitrage" P&L would be fabricated — gaming the simulator, recognizable by Alpaca judges. We will state explicitly that our P&L contains none of this |
+| Illiquid single-name options | Live: wide spreads are the market maker's edge — we'd pay it both ways ("get eaten"). Paper: simulator fills illiquid names at prices unavailable live → measured "edge" is an artifact. Corollary: SPY/QQQ-only universe CONFIRMED (deepest markets = most honest paper fills) |
+| News-speed trading | Public information is priced in within seconds by pros (desk feedback). We never claim reaction-speed edge; unstructured context feeds *selection quality*, not speed |
+| Same-day-expiry (0DTE) | Pin/assignment risk near deadline (already D7/D9) |
+
+**Edges we DO claim (honest version):**
+1. **Volatility risk premium**: options systematically price above subsequently realized vol; harvesting it with defined-risk credit spreads needs no speed or private info — compensation for tail risk, sized accordingly.
+2. **Operational survival**: the contest is won on mechanics (assignment handling, sizing, no phantom state). Most teams blow up operationally; we're engineered not to.
+3. **Manual Bloomberg/Reuters morning brief**: terminal access can't be piped in, so Guillaume enters 3–4 distilled facts each morning (IV vs realized, event calendar, positioning anomalies) as provenance-tagged input (`source: bloomberg_manual_brief`). Agent stays autonomous — it decides what to do with the brief. Higher-quality context than free-API scraping, no speed claim.
+4. **AI consistency**: never bored, never revenge-trades, always documents. Breadth + discipline, not prediction.
+
+## D13 — Capital, sizing, and crypto allocation
+
+- **Think in risk budget, not capital.** Selling defined-risk premium consumes buying power as collateral; large cash balances are normal, not idle.
+- Account $100k paper. Sizing so P&L is *legible*: risk per trade 1–2% ($1,000–2,000), daily loss stop ~3%, portfolio worst-scenario (D9 grid) capped ~10%.
+- Target: +1.5–3% over the week with max drawdown < half the gain — a visible, steady equity curve. $5 of profit is invisible at this scale; so is 1-contract undertrading. Some teams will YOLO for +20%; we counter on risk-adjusted P&L + the other three judging criteria.
+- **Crypto: ≤10% risk budget, possibly 0. Rejected 80/20.** Alpaca crypto is spot-only (no options hedge); BTC moves 3–5%/day, so a 20% allocation would swing the account ±1%/day on pure beta — drowning the options P&L we're trying to attribute. If kept: small BTC/ETH sleeve (~5%) for weekend liveness, clearly attributed as beta.
+
+## D14 — Alpaca capability inventory (swept 2026-08-27)
+
+Useful, not yet in plan: **news API** (Benzinga-backed, historical + websocket — candidate claim source); **screener/market-movers endpoints** (event-sleeve candidate discovery); **calendar & clock endpoints** (authoritative market hours for ClockPort — don't hand-roll); **corporate-actions API** (ex-dividend checks for short calls, D8); **websocket streams** for stocks/options data (monitor tier); **extended-hours equity trading** (pre/post market — options stay RTH; useful only for hedging the ETF core); **short selling** (enables synthetic structures; not needed v1); **fractional shares** (irrelevant); **bracket/OCO orders** (equities only — NOT multi-leg options, confirming D8's "no stops on spreads" handling).
+Gotchas: **paper account reset wipes the equity curve — NEVER reset the official account** (add to runbook + admin-API guard); API **rate limit ~200 req/min** (fine at our cadence; monitor tier must budget it); PDT rules irrelevant at $100k; crypto has limited order types.
+
 ## Science / evaluation
 
 - **Verifiable decision record** (not "reasoning chain" claims): packet + menu hashes; fact IDs + provenance; model/prompt/schema versions; chosen + rejected candidates; critic objections + disposition; gate inputs/results; broker request/response/fills/reconciliation; subsequent outcome. Append-only.
