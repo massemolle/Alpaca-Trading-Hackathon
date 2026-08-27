@@ -169,6 +169,19 @@ News/webpages/MCP responses are untrusted: structural separation of instructions
 Useful, not yet in plan: **news API** (Benzinga-backed, historical + websocket — candidate claim source); **screener/market-movers endpoints** (event-sleeve candidate discovery); **calendar & clock endpoints** (authoritative market hours for ClockPort — don't hand-roll); **corporate-actions API** (ex-dividend checks for short calls, D8); **websocket streams** for stocks/options data (monitor tier); **extended-hours equity trading** (pre/post market — options stay RTH; useful only for hedging the ETF core); **short selling** (enables synthetic structures; not needed v1); **fractional shares** (irrelevant); **bracket/OCO orders** (equities only — NOT multi-leg options, confirming D8's "no stops on spreads" handling).
 Gotchas: **paper account reset wipes the equity curve — NEVER reset the official account** (add to runbook + admin-API guard); API **rate limit ~200 req/min** (fine at our cadence; monitor tier must budget it); PDT rules irrelevant at $100k; crypto has limited order types.
 
+## D15 — Overnight strategy lab (STRETCH GOAL, 2026-08-27)
+
+The 2026 frontier (FunSearch/AlphaEvolve lineage: QuantaAlpha, MadEvolve, AlgoEvolve, FactorMiner, XALPHA) is agents that *evolve strategy code*, not just judge trades. Our bounded version:
+
+- Daytime: trade with **frozen** generators. Overnight: evolution loop mutates generator **parameters only** (delta bands, DTE windows, credit/width thresholds — never free-form code) and evaluates variants on the replay harness over historical options data.
+- **Promotion gate is pure code**: variant replaces incumbent only on pre-registered out-of-sample criteria; losers run in shadow. No LLM discretion in promotion.
+- Constraints: Alpaca historical options data starts ~Feb 2024 (short windows — report honestly); subject to D11 cut criteria; safe pipeline ships first; replay harness built evolution-ready (same harness, two consumers).
+- Answers "anyone with Claude Code rebuilds this": the pipeline is reproducible; the agent-as-researcher demo ("here's the rule diff my agent derived Tuesday night + out-of-sample evidence") is the differentiator.
+
+## Baseline anchoring (added 2026-08-27)
+
+The no-LLM baseline in the ablation is not home-made: it follows **CBOE strategy-benchmark methodology** (PUT/BXM indices — published rules, ~30y track record, PUT ≈10.1%/y at lower vol than S&P). Claim upgrade: "the LLM tries to beat the industry-standard mechanical benchmark," and "the 30-year-old rule is still king" is a publishable negative result. Context for judges: public academic factors decay post-publication; risk premia (VRP) persist because they compensate risk — which is why the strategy survives being public, and why nobody (including competitors) has "the best algorithm."
+
 ## Science / evaluation
 
 - **Verifiable decision record** (not "reasoning chain" claims): packet + menu hashes; fact IDs + provenance; model/prompt/schema versions; chosen + rejected candidates; critic objections + disposition; gate inputs/results; broker request/response/fills/reconciliation; subsequent outcome. Append-only.
