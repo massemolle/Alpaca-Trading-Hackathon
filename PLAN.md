@@ -150,6 +150,7 @@ News/webpages/MCP responses are untrusted: structural separation of instructions
 | Illiquid single-name options | Live: wide spreads are the market maker's edge — we'd pay it both ways ("get eaten"). Paper: simulator fills illiquid names at prices unavailable live → measured "edge" is an artifact. Corollary: SPY/QQQ-only universe CONFIRMED (deepest markets = most honest paper fills) |
 | News-speed trading | Public information is priced in within seconds by pros (desk feedback). We never claim reaction-speed edge; unstructured context feeds *selection quality*, not speed |
 | Same-day-expiry (0DTE) | Pin/assignment risk near deadline (already D7/D9) |
+| General agent frameworks as the trader (e.g. Nous Hermes Agent, considered 2026-08-28) | Open-ended code execution + web access + broker credentials = the free-form authority our whole design exists to remove (D1 bounded menu, D10 injection isolation). Its skill-writing "learning" is unvalidated self-modification from tiny samples — exactly what D15's statistical promotion gate forbids. Possible niche as ops/alerting only; a plain webhook is simpler |
 
 **Edges we DO claim (honest version):**
 1. **Volatility risk premium**: options systematically price above subsequently realized vol; harvesting it with defined-risk credit spreads needs no speed or private info — compensation for tail risk, sized accordingly.
