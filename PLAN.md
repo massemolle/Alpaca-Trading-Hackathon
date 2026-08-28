@@ -1,6 +1,12 @@
-# Alpaca AI Trading Agents Hackathon — Plan & Decision Log (v2)
+# Alpaca AI Trading Agents Hackathon — Plan & Decision Log (v3)
 
-Source of truth for architecture and scientific approach. v2 incorporates an external evidence review (2026-08-27) that corrected several overclaims and added engineering constraints. Update when a decision changes; note why.
+Source of truth for architecture and scientific approach. v2 incorporated an external evidence review (2026-08-27); v3 (2026-08-28) records the team merge. Update when a decision changes; note why.
+
+## D16 — Team merge (2026-08-28)
+
+Guillaume joined a team with Alex ([alpaca-options-agent](https://github.com/Alejdro83/alpaca-options-agent)) + one more. **Alex's repo is the adopted trading core** — reviewed and security-passed 2026-08-28: MCP-only execution, hard pre-LLM risk gates, LLM abstains on any failure, shadow-selector decision journal, atomic mleg orders with client IDs, live dashboard. His codebase *empirically resolves our D0 spike*: free/indicative feed has **no Greeks at all** (opra 403s without paid plan) → he self-computes Black-Scholes delta with a realized-vol proxy; `open_interest` often null even on SPY; MCP mleg works (string-typed `qty`); a real phantom-position incident occurred and was fixed fail-loud — validating D3/D8 empirically.
+
+Plan: migrate both repos into a new team repo (see `docs/team-merge/`: STRUCTURE, MIGRATION, README draft). Alex's tree stays untouched (never reorganize a running trader mid-contest); Guillaume ports the science layer: **pre-trade gate #2**, **counterfactual-P&L ablation + random baseline**, **SPY attribution**, **chaos tests**. Open team decisions: add SPY/QQQ to the universe (supported by Alex's own delta-proxy error analysis on low-priced names), reasoner-model A/B in the shadow journal, third teammate's role. Sections below predating the merge describe our original solo architecture — still the reference for the science layer; superseded where Alex's working code decided otherwise.
 
 ## Hackathon facts
 
